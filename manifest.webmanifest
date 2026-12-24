@@ -1,0 +1,41 @@
+{
+  "name": "CircuitForge Lab",
+  "short_name": "CircuitForge",
+  "description": "Interactive browser-native drag-and-drop logic-gate and digital-circuit simulator with live animated signal flow, truth tables, binary/hex probes, and custom IC export. Made by Farbod Yekta.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090e1a",
+  "theme_color": "#090e1a",
+  "categories": [
+    "education",
+    "developer",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

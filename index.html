@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Made by Farbod Yekta. -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090e1a" />
+  <meta name="description" content="Interactive drag-and-drop logic-gate and digital-circuit simulator with live animated signal flow, instant truth tables, binary/hex probes, clock oscillator, and custom IC export." />
+  <title>CircuitForge Lab — Interactive Digital Logic Simulator</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon.svg" alt="" class="brand-icon" width="32" height="32" />
+        <div>
+          <h1>CircuitForge Lab</h1>
+          <p class="subtitle">Interactive Digital Logic &amp; Signal-Flow Simulator</p>
+        </div>
+      </div>
+      <div class="topbar-controls">
+        <div class="clock-bar" title="Clock Oscillator Controls">
+          <button id="btnClockToggle" class="btn btn-ghost" type="button">▶ Clock</button>
+          <button id="btnStepTick" class="btn btn-ghost" type="button">⏭ Tick</button>
+          <span id="clockLed" class="clock-led" aria-label="Clock signal">CLK 0</span>
+        </div>
+        <button id="btnUndo" class="btn btn-ghost" type="button" title="Undo last edit">↶ Undo</button>
+        <button id="btnClear" class="btn btn-ghost" type="button" title="Clear workbench">Clear</button>
+        <button id="btnExportJson" class="btn btn-secondary" type="button">Export JSON</button>
+        <button id="btnExportPng" class="btn btn-secondary" type="button">Export PNG</button>
+        <div id="proBadgeSlot" class="pro-slot"></div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Left Component Palette -->
+      <aside class="palette" aria-label="Logic Component Palette">
+        <div class="panel-head">
+          <h2>Components</h2>
+          <span class="hint">Click to add</span>
+        </div>
+        <div class="palette-group">
+          <h3>I/O &amp; Basic Gates (Free)</h3>
+          <div id="paletteFree" class="palette-grid"></div>
+        </div>
+        <div class="palette-group">
+          <h3>Advanced &amp; Sequential (Pro)</h3>
+          <div id="palettePro" class="palette-grid"></div>
+        </div>
+        <div class="palette-tips">
+          <strong>Quick Controls</strong>
+          <ul>
+            <li><b>Drag</b> gates to position on grid</li>
+            <li><b>Click output pin → input pin</b> to wire</li>
+            <li><b>Click IN switch</b> to toggle <code>0 / 1</code></li>
+            <li><b>Click wire / Delete key</b> to remove</li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Center SVG Workbench -->
+      <section class="stage-wrap" aria-label="Circuit Workbench">
+        <div class="stage-bar">
+          <div class="stage-meta">
+            <span id="circuitTitle" class="circuit-name">Half Adder</span>
+            <span id="simStatus" class="status-pill ok">● Stable</span>
+            <span id="wireModeHint" class="wire-hint" hidden>Wiring: click an input pin (Esc to cancel)</span>
+          </div>
+          <div class="bus-readout" aria-live="polite">
+            <div class="bus-chip"><span>IN</span><code id="probeInBin">11</code><em id="probeInHex">0x3</em></div>
+            <div class="bus-chip out"><span>OUT</span><code id="probeOutBin">01</code><em id="probeOutHex">0x1</em></div>
+          </div>
+        </div>
+
+        <div id="canvasHost" class="canvas-host">
+          <svg id="circuitSvg" class="circuit-svg" viewBox="0 0 820 480" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <pattern id="pcbGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="1.2" fill="#1e293b" />
+              </pattern>
+              <filter id="glowHigh" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="3" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#pcbGrid)" />
+            <g id="wiresLayer"></g>
+            <g id="draftWireLayer"></g>
+            <g id="nodesLayer"></g>
+          </svg>
+        </div>
+
+        <div class="stage-footer">
+          <span id="statsBar">6 nodes · 6 wires · 1 iteration</span>
+          <div class="stage-footer-actions">
+            <button id="btnDeleteSelected" class="btn btn-danger-ghost" type="button" disabled>Delete Selected</button>
+            <button id="btnAutoLayout" class="btn btn-ghost" type="button">Reset View</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Inspector Tabs -->
+      <aside class="inspector" aria-label="Circuit Inspector">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="presets" role="tab" aria-selected="true">Presets</button>
+          <button class="tab" data-tab="truth" role="tab" aria-selected="false">Truth Table</button>
+          <button class="tab" data-tab="ic" role="tab" aria-selected="false">Custom IC</button>
+        </div>
+
+        <div id="tab-presets" class="tab-panel active" role="tabpanel">
+          <p class="panel-note">Load a verified digital circuit to test signal propagation or customize it.</p>
+          <div id="presetList" class="preset-list"></div>
+        </div>
+
+        <div id="tab-truth" class="tab-panel" role="tabpanel" hidden>
+          <div class="truth-head">
+            <div>
+              <h3>Live Truth Table</h3>
+              <p id="truthSummary" class="panel-note">Auto-generated from current INPUT and OUTPUT nodes.</p>
+            </div>
+            <button id="btnExportCsv" class="btn btn-secondary btn-sm" type="button">CSV</button>
+          </div>
+          <div id="truthTableHost" class="truth-host"></div>
+        </div>
+
+        <div id="tab-ic" class="tab-panel" role="tabpanel" hidden>
+          <h3>Package Custom IC</h3>
+          <p class="panel-note">Bundle your active circuit, pinout, and truth table into a reusable JSON sub-circuit module.</p>
+          <div id="icProWrap" class="ic-wrap">
+            <label class="field-label" for="icNameInput">IC Module Name</label>
+            <input id="icNameInput" class="text-input" type="text" value="HalfAdder_IC" maxlength="32" />
+            <div class="ic-actions">
+              <button id="btnPackageIc" class="btn btn-primary" type="button">Package IC JSON</button>
+              <button id="btnImportJson" class="btn btn-secondary" type="button">Import JSON</button>
+              <input id="importFileInput" type="file" accept=".json,application/json" hidden />
+            </div>
+            <pre id="icPreview" class="code-box">// Click "Package IC JSON" to inspect pinout and truth table...</pre>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="app-footer">
+      <span>CircuitForge Lab · Built by <a href="https://payhip.com/b/DQT94" target="_blank" rel="noopener noreferrer">ClayFolks</a> · Works 100% offline as a PWA</span>
+      <span>Free: Basic Gates &amp; 2 Starter Presets · <a href="https://payhip.com/b/DQT94" target="_blank" rel="noopener noreferrer">Pro All-Access ($29.99)</a></span>
+    </footer>
+  </div>
+
+  <script src="js/pro-gate.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
