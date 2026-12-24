@@ -1,0 +1,21 @@
+{
+  "name": "circuitforge-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive browser-native drag-and-drop logic-gate and digital-circuit simulator with live animated signal flow, instant truth-table generator, binary/hex probes, clock oscillator, and custom IC export.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://clayfolks.github.io/circuitforge-lab/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ClayFolks/circuitforge-lab.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node api/server.js",
+    "sync": "node scripts/sync-data.mjs",
+    "test": "node --test \"tests/**/*.test.mjs\""
+  }
+}

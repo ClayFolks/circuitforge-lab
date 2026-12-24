@@ -1,0 +1,897 @@
+{
+  "version": "1.0.0",
+  "gates": [
+    {
+      "type": "INPUT",
+      "label": "Toggle Switch",
+      "short": "IN",
+      "category": "io",
+      "inputs": 0,
+      "outputs": 1,
+      "tier": "free",
+      "color": "#38bdf8",
+      "desc": "Interactive binary input switch (click to toggle 0 / 1)."
+    },
+    {
+      "type": "OUTPUT",
+      "label": "LED Probe",
+      "short": "LED",
+      "category": "io",
+      "inputs": 1,
+      "outputs": 0,
+      "tier": "free",
+      "color": "#10b981",
+      "desc": "Visual binary output probe that lights up when signal is HIGH (1)."
+    },
+    {
+      "type": "AND",
+      "label": "AND Gate",
+      "short": "AND",
+      "category": "basic",
+      "inputs": 2,
+      "outputs": 1,
+      "tier": "free",
+      "color": "#818cf8",
+      "desc": "Outputs 1 only when both inputs are 1 (A · B)."
+    },
+    {
+      "type": "OR",
+      "label": "OR Gate",
+      "short": "OR",
+      "category": "basic",
+      "inputs": 2,
+      "outputs": 1,
+      "tier": "free",
+      "color": "#818cf8",
+      "desc": "Outputs 1 when at least one input is 1 (A + B)."
+    },
+    {
+      "type": "NOT",
+      "label": "NOT Gate",
+      "short": "NOT",
+      "category": "basic",
+      "inputs": 1,
+      "outputs": 1,
+      "tier": "free",
+      "color": "#c084fc",
+      "desc": "Inverts the input signal (¬A)."
+    },
+    {
+      "type": "XOR",
+      "label": "XOR Gate",
+      "short": "XOR",
+      "category": "basic",
+      "inputs": 2,
+      "outputs": 1,
+      "tier": "free",
+      "color": "#a78bfa",
+      "desc": "Outputs 1 when inputs differ (A ⊕ B)."
+    },
+    {
+      "type": "NAND",
+      "label": "NAND Gate",
+      "short": "NAND",
+      "category": "pro",
+      "inputs": 2,
+      "outputs": 1,
+      "tier": "pro",
+      "color": "#f59e0b",
+      "desc": "Universal gate: inverted AND (¬(A · B))."
+    },
+    {
+      "type": "NOR",
+      "label": "NOR Gate",
+      "short": "NOR",
+      "category": "pro",
+      "inputs": 2,
+      "outputs": 1,
+      "tier": "pro",
+      "color": "#f59e0b",
+      "desc": "Universal gate: inverted OR (¬(A + B))."
+    },
+    {
+      "type": "XNOR",
+      "label": "XNOR Gate",
+      "short": "XNOR",
+      "category": "pro",
+      "inputs": 2,
+      "outputs": 1,
+      "tier": "pro",
+      "color": "#f59e0b",
+      "desc": "Equality gate: outputs 1 when both inputs match (¬(A ⊕ B))."
+    },
+    {
+      "type": "MUX",
+      "label": "2-to-1 MUX",
+      "short": "MUX",
+      "category": "pro",
+      "inputs": 3,
+      "outputs": 1,
+      "inputLabels": [
+        "D0",
+        "D1",
+        "SEL"
+      ],
+      "tier": "pro",
+      "color": "#fb923c",
+      "desc": "Routes D0 when SEL=0, or D1 when SEL=1."
+    },
+    {
+      "type": "DFF",
+      "label": "D Flip-Flop",
+      "short": "DFF",
+      "category": "pro",
+      "inputs": 2,
+      "outputs": 2,
+      "inputLabels": [
+        "D",
+        "CLK"
+      ],
+      "outputLabels": [
+        "Q",
+        "Q̄"
+      ],
+      "tier": "pro",
+      "color": "#f472b6",
+      "desc": "Captures input D on the rising edge of CLK; outputs Q and Q̄."
+    },
+    {
+      "type": "CLOCK",
+      "label": "Clock Osc",
+      "short": "CLK",
+      "category": "pro",
+      "inputs": 0,
+      "outputs": 1,
+      "tier": "pro",
+      "color": "#22d3ee",
+      "desc": "Periodic square-wave clock generator for sequential circuits."
+    },
+    {
+      "type": "SEG7",
+      "label": "Hex 7-Seg",
+      "short": "HEX",
+      "category": "pro",
+      "inputs": 4,
+      "outputs": 0,
+      "inputLabels": [
+        "B3",
+        "B2",
+        "B1",
+        "B0"
+      ],
+      "tier": "pro",
+      "color": "#34d399",
+      "desc": "4-bit binary to hexadecimal (0–F) 7-segment display."
+    }
+  ],
+  "presets": [
+    {
+      "id": "half-adder",
+      "name": "Half Adder",
+      "tier": "free",
+      "category": "Arithmetic",
+      "description": "Adds two single-bit binary numbers A and B, producing Sum (A ⊕ B) and Carry (A · B).",
+      "nodes": [
+        {
+          "id": "inA",
+          "type": "INPUT",
+          "label": "A",
+          "x": 90,
+          "y": 120,
+          "value": 1
+        },
+        {
+          "id": "inB",
+          "type": "INPUT",
+          "label": "B",
+          "x": 90,
+          "y": 260,
+          "value": 1
+        },
+        {
+          "id": "gXor",
+          "type": "XOR",
+          "label": "XOR",
+          "x": 310,
+          "y": 120
+        },
+        {
+          "id": "gAnd",
+          "type": "AND",
+          "label": "AND",
+          "x": 310,
+          "y": 260
+        },
+        {
+          "id": "outSum",
+          "type": "OUTPUT",
+          "label": "SUM",
+          "x": 540,
+          "y": 120
+        },
+        {
+          "id": "outCarry",
+          "type": "OUTPUT",
+          "label": "CARRY",
+          "x": 540,
+          "y": 260
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "from": "inA",
+          "fromPort": 0,
+          "to": "gXor",
+          "toPort": 0
+        },
+        {
+          "id": "w2",
+          "from": "inB",
+          "fromPort": 0,
+          "to": "gXor",
+          "toPort": 1
+        },
+        {
+          "id": "w3",
+          "from": "inA",
+          "fromPort": 0,
+          "to": "gAnd",
+          "toPort": 0
+        },
+        {
+          "id": "w4",
+          "from": "inB",
+          "fromPort": 0,
+          "to": "gAnd",
+          "toPort": 1
+        },
+        {
+          "id": "w5",
+          "from": "gXor",
+          "fromPort": 0,
+          "to": "outSum",
+          "toPort": 0
+        },
+        {
+          "id": "w6",
+          "from": "gAnd",
+          "fromPort": 0,
+          "to": "outCarry",
+          "toPort": 0
+        }
+      ]
+    },
+    {
+      "id": "alarm-logic",
+      "name": "Smart Alarm Gate",
+      "tier": "free",
+      "category": "Control",
+      "description": "Triggers the Siren LED only when Armed is ON and either Door or Motion sensor trips.",
+      "nodes": [
+        {
+          "id": "inDoor",
+          "type": "INPUT",
+          "label": "DOOR",
+          "x": 80,
+          "y": 100,
+          "value": 1
+        },
+        {
+          "id": "inMotion",
+          "type": "INPUT",
+          "label": "MOTION",
+          "x": 80,
+          "y": 210,
+          "value": 0
+        },
+        {
+          "id": "inArmed",
+          "type": "INPUT",
+          "label": "ARMED",
+          "x": 80,
+          "y": 320,
+          "value": 1
+        },
+        {
+          "id": "gOr",
+          "type": "OR",
+          "label": "SENSOR",
+          "x": 280,
+          "y": 150
+        },
+        {
+          "id": "gAnd",
+          "type": "AND",
+          "label": "TRIGGER",
+          "x": 460,
+          "y": 230
+        },
+        {
+          "id": "outSiren",
+          "type": "OUTPUT",
+          "label": "SIREN",
+          "x": 640,
+          "y": 230
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "from": "inDoor",
+          "fromPort": 0,
+          "to": "gOr",
+          "toPort": 0
+        },
+        {
+          "id": "w2",
+          "from": "inMotion",
+          "fromPort": 0,
+          "to": "gOr",
+          "toPort": 1
+        },
+        {
+          "id": "w3",
+          "from": "gOr",
+          "fromPort": 0,
+          "to": "gAnd",
+          "toPort": 0
+        },
+        {
+          "id": "w4",
+          "from": "inArmed",
+          "fromPort": 0,
+          "to": "gAnd",
+          "toPort": 1
+        },
+        {
+          "id": "w5",
+          "from": "gAnd",
+          "fromPort": 0,
+          "to": "outSiren",
+          "toPort": 0
+        }
+      ]
+    },
+    {
+      "id": "full-adder",
+      "name": "Full Adder (3-Bit)",
+      "tier": "pro",
+      "category": "Arithmetic",
+      "description": "Cascadable 1-bit binary adder with Carry-In (Cin), producing Sum and Carry-Out (Cout).",
+      "nodes": [
+        {
+          "id": "inA",
+          "type": "INPUT",
+          "label": "A",
+          "x": 70,
+          "y": 90,
+          "value": 1
+        },
+        {
+          "id": "inB",
+          "type": "INPUT",
+          "label": "B",
+          "x": 70,
+          "y": 190,
+          "value": 0
+        },
+        {
+          "id": "inC",
+          "type": "INPUT",
+          "label": "Cin",
+          "x": 70,
+          "y": 300,
+          "value": 1
+        },
+        {
+          "id": "x1",
+          "type": "XOR",
+          "label": "XOR1",
+          "x": 240,
+          "y": 120
+        },
+        {
+          "id": "a1",
+          "type": "AND",
+          "label": "AND1",
+          "x": 240,
+          "y": 250
+        },
+        {
+          "id": "x2",
+          "type": "XOR",
+          "label": "XOR2",
+          "x": 420,
+          "y": 130
+        },
+        {
+          "id": "a2",
+          "type": "AND",
+          "label": "AND2",
+          "x": 420,
+          "y": 240
+        },
+        {
+          "id": "o1",
+          "type": "OR",
+          "label": "OR",
+          "x": 560,
+          "y": 280
+        },
+        {
+          "id": "outS",
+          "type": "OUTPUT",
+          "label": "SUM",
+          "x": 700,
+          "y": 130
+        },
+        {
+          "id": "outC",
+          "type": "OUTPUT",
+          "label": "Cout",
+          "x": 700,
+          "y": 280
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "from": "inA",
+          "fromPort": 0,
+          "to": "x1",
+          "toPort": 0
+        },
+        {
+          "id": "w2",
+          "from": "inB",
+          "fromPort": 0,
+          "to": "x1",
+          "toPort": 1
+        },
+        {
+          "id": "w3",
+          "from": "inA",
+          "fromPort": 0,
+          "to": "a1",
+          "toPort": 0
+        },
+        {
+          "id": "w4",
+          "from": "inB",
+          "fromPort": 0,
+          "to": "a1",
+          "toPort": 1
+        },
+        {
+          "id": "w5",
+          "from": "x1",
+          "fromPort": 0,
+          "to": "x2",
+          "toPort": 0
+        },
+        {
+          "id": "w6",
+          "from": "inC",
+          "fromPort": 0,
+          "to": "x2",
+          "toPort": 1
+        },
+        {
+          "id": "w7",
+          "from": "x1",
+          "fromPort": 0,
+          "to": "a2",
+          "toPort": 0
+        },
+        {
+          "id": "w8",
+          "from": "inC",
+          "fromPort": 0,
+          "to": "a2",
+          "toPort": 1
+        },
+        {
+          "id": "w9",
+          "from": "a2",
+          "fromPort": 0,
+          "to": "o1",
+          "toPort": 0
+        },
+        {
+          "id": "w10",
+          "from": "a1",
+          "fromPort": 0,
+          "to": "o1",
+          "toPort": 1
+        },
+        {
+          "id": "w11",
+          "from": "x2",
+          "fromPort": 0,
+          "to": "outS",
+          "toPort": 0
+        },
+        {
+          "id": "w12",
+          "from": "o1",
+          "fromPort": 0,
+          "to": "outC",
+          "toPort": 0
+        }
+      ]
+    },
+    {
+      "id": "sr-latch",
+      "name": "SR NOR Latch",
+      "tier": "pro",
+      "category": "Memory",
+      "description": "Cross-coupled NOR gates forming a 1-bit bistable memory cell with Set (S) and Reset (R).",
+      "nodes": [
+        {
+          "id": "inR",
+          "type": "INPUT",
+          "label": "RESET",
+          "x": 90,
+          "y": 120,
+          "value": 0
+        },
+        {
+          "id": "inS",
+          "type": "INPUT",
+          "label": "SET",
+          "x": 90,
+          "y": 270,
+          "value": 1
+        },
+        {
+          "id": "n1",
+          "type": "NOR",
+          "label": "NOR1",
+          "x": 320,
+          "y": 120
+        },
+        {
+          "id": "n2",
+          "type": "NOR",
+          "label": "NOR2",
+          "x": 320,
+          "y": 270
+        },
+        {
+          "id": "outQ",
+          "type": "OUTPUT",
+          "label": "Q",
+          "x": 560,
+          "y": 120
+        },
+        {
+          "id": "outQn",
+          "type": "OUTPUT",
+          "label": "Q̄",
+          "x": 560,
+          "y": 270
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "from": "inR",
+          "fromPort": 0,
+          "to": "n1",
+          "toPort": 0
+        },
+        {
+          "id": "w2",
+          "from": "n2",
+          "fromPort": 0,
+          "to": "n1",
+          "toPort": 1
+        },
+        {
+          "id": "w3",
+          "from": "n1",
+          "fromPort": 0,
+          "to": "n2",
+          "toPort": 0
+        },
+        {
+          "id": "w4",
+          "from": "inS",
+          "fromPort": 0,
+          "to": "n2",
+          "toPort": 1
+        },
+        {
+          "id": "w5",
+          "from": "n1",
+          "fromPort": 0,
+          "to": "outQ",
+          "toPort": 0
+        },
+        {
+          "id": "w6",
+          "from": "n2",
+          "fromPort": 0,
+          "to": "outQn",
+          "toPort": 0
+        }
+      ]
+    },
+    {
+      "id": "mux-2to1",
+      "name": "2-to-1 Multiplexer",
+      "tier": "pro",
+      "category": "Routing",
+      "description": "Data selector routing D0 or D1 to the output based on the SEL control signal.",
+      "nodes": [
+        {
+          "id": "inD0",
+          "type": "INPUT",
+          "label": "D0",
+          "x": 90,
+          "y": 100,
+          "value": 0
+        },
+        {
+          "id": "inD1",
+          "type": "INPUT",
+          "label": "D1",
+          "x": 90,
+          "y": 200,
+          "value": 1
+        },
+        {
+          "id": "inSel",
+          "type": "INPUT",
+          "label": "SEL",
+          "x": 90,
+          "y": 300,
+          "value": 1
+        },
+        {
+          "id": "gMux",
+          "type": "MUX",
+          "label": "MUX",
+          "x": 340,
+          "y": 190
+        },
+        {
+          "id": "outY",
+          "type": "OUTPUT",
+          "label": "OUT",
+          "x": 580,
+          "y": 190
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "from": "inD0",
+          "fromPort": 0,
+          "to": "gMux",
+          "toPort": 0
+        },
+        {
+          "id": "w2",
+          "from": "inD1",
+          "fromPort": 0,
+          "to": "gMux",
+          "toPort": 1
+        },
+        {
+          "id": "w3",
+          "from": "inSel",
+          "fromPort": 0,
+          "to": "gMux",
+          "toPort": 2
+        },
+        {
+          "id": "w4",
+          "from": "gMux",
+          "fromPort": 0,
+          "to": "outY",
+          "toPort": 0
+        }
+      ]
+    },
+    {
+      "id": "hex-display",
+      "name": "4-Bit Binary to Hex",
+      "tier": "pro",
+      "category": "Display",
+      "description": "Toggle 4 binary bits (8-4-2-1) to drive a live hexadecimal 7-segment display (0–F).",
+      "nodes": [
+        {
+          "id": "b3",
+          "type": "INPUT",
+          "label": "B3 (8)",
+          "x": 90,
+          "y": 80,
+          "value": 1
+        },
+        {
+          "id": "b2",
+          "type": "INPUT",
+          "label": "B2 (4)",
+          "x": 90,
+          "y": 165,
+          "value": 0
+        },
+        {
+          "id": "b1",
+          "type": "INPUT",
+          "label": "B1 (2)",
+          "x": 90,
+          "y": 250,
+          "value": 1
+        },
+        {
+          "id": "b0",
+          "type": "INPUT",
+          "label": "B0 (1)",
+          "x": 90,
+          "y": 335,
+          "value": 0
+        },
+        {
+          "id": "hex",
+          "type": "SEG7",
+          "label": "HEX",
+          "x": 400,
+          "y": 170
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "from": "b3",
+          "fromPort": 0,
+          "to": "hex",
+          "toPort": 0
+        },
+        {
+          "id": "w2",
+          "from": "b2",
+          "fromPort": 0,
+          "to": "hex",
+          "toPort": 1
+        },
+        {
+          "id": "w3",
+          "from": "b1",
+          "fromPort": 0,
+          "to": "hex",
+          "toPort": 2
+        },
+        {
+          "id": "w4",
+          "from": "b0",
+          "fromPort": 0,
+          "to": "hex",
+          "toPort": 3
+        }
+      ]
+    },
+    {
+      "id": "comparator-2bit",
+      "name": "2-Bit Equality Comparator",
+      "tier": "pro",
+      "category": "Arithmetic",
+      "description": "Compares two 2-bit numbers (A1A0 vs B1B0) using XNOR gates and lights EQUAL when they match.",
+      "nodes": [
+        {
+          "id": "a1",
+          "type": "INPUT",
+          "label": "A1",
+          "x": 80,
+          "y": 80,
+          "value": 1
+        },
+        {
+          "id": "b1",
+          "type": "INPUT",
+          "label": "B1",
+          "x": 80,
+          "y": 160,
+          "value": 1
+        },
+        {
+          "id": "a0",
+          "type": "INPUT",
+          "label": "A0",
+          "x": 80,
+          "y": 250,
+          "value": 0
+        },
+        {
+          "id": "b0",
+          "type": "INPUT",
+          "label": "B0",
+          "x": 80,
+          "y": 330,
+          "value": 0
+        },
+        {
+          "id": "x1",
+          "type": "XNOR",
+          "label": "BIT1=",
+          "x": 290,
+          "y": 120
+        },
+        {
+          "id": "x0",
+          "type": "XNOR",
+          "label": "BIT0=",
+          "x": 290,
+          "y": 290
+        },
+        {
+          "id": "eq",
+          "type": "AND",
+          "label": "ALL=",
+          "x": 480,
+          "y": 205
+        },
+        {
+          "id": "outEq",
+          "type": "OUTPUT",
+          "label": "EQUAL",
+          "x": 650,
+          "y": 205
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "from": "a1",
+          "fromPort": 0,
+          "to": "x1",
+          "toPort": 0
+        },
+        {
+          "id": "w2",
+          "from": "b1",
+          "fromPort": 0,
+          "to": "x1",
+          "toPort": 1
+        },
+        {
+          "id": "w3",
+          "from": "a0",
+          "fromPort": 0,
+          "to": "x0",
+          "toPort": 0
+        },
+        {
+          "id": "w4",
+          "from": "b0",
+          "fromPort": 0,
+          "to": "x0",
+          "toPort": 1
+        },
+        {
+          "id": "w5",
+          "from": "x1",
+          "fromPort": 0,
+          "to": "eq",
+          "toPort": 0
+        },
+        {
+          "id": "w6",
+          "from": "x0",
+          "fromPort": 0,
+          "to": "eq",
+          "toPort": 1
+        },
+        {
+          "id": "w7",
+          "from": "eq",
+          "fromPort": 0,
+          "to": "outEq",
+          "toPort": 0
+        }
+      ]
+    }
+  ]
+}

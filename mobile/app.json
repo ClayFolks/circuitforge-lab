@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "CircuitForge Lab",
+    "slug": "circuitforge-lab",
+    "version": "1.0.0",
+    "description": "Interactive digital logic-gate and circuit simulator companion: load presets, toggle binary switches, inspect live signal outputs, and generate truth tables. Made by Farbod Yekta.",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#090e1a"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.clayfolks.circuitforgelab"
+    },
+    "android": {
+      "package": "com.clayfolks.circuitforgelab",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#090e1a"
+      }
+    },
+    "web": {
+      "favicon": "./assets/icon.png"
+    }
+  }
+}
