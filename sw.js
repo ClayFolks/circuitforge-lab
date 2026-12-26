@@ -1,5 +1,5 @@
 /* CircuitForge Lab service worker: app shell cache-first, JSON data network-first. */
-const VERSION = "circuitforge-lab-v1";
+const VERSION = "circuitforge-lab-v2";
 const SHELL = [
   "./",
   "index.html",
