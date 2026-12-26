@@ -22,7 +22,7 @@ Interactive browser-native **drag-and-drop logic-gate and digital-circuit simula
 
 ## Free vs. Pro
 
-| Capability | Free | Pro ([All-Access Pass — $29.99](https://payhip.com/b/DQT94)) |
+| Capability | Free | Pro ([CircuitForge Lab Pro — $4.99](https://payhip.com/b/BnpXb)) |
 | --- | --- | --- |
 | Basic Gates (`INPUT`, `OUTPUT`, `AND`, `OR`, `NOT`, `XOR`) | Included | Included |
 | Starter Presets (Half Adder, Smart Alarm Gate) | Included | Included |
@@ -32,7 +32,7 @@ Interactive browser-native **drag-and-drop logic-gate and digital-circuit simula
 | Full Truth Table + CSV Export | First 4 rows | Unlimited + CSV |
 | Custom IC Packager + Circuit JSON / PNG Export | — | Included |
 
-Unlock Pro with the **[ClayFolks All-Access Pass ($29.99)](https://payhip.com/b/DQT94)** — one key unlocks every ClayFolks app offline.
+Unlock Pro with the **[$4.99 CircuitForge Lab Pro License](https://payhip.com/b/BnpXb)**. You can also get [ClayFolks Bundle 2 (10 New Apps, $24.99)](https://payhip.com/b/SZ2GI) or the **[ClayFolks All-Access Pass ($29.99)](https://payhip.com/b/DQT94)**, whose one key unlocks every ClayFolks app offline.
 
 ## Architecture
 
